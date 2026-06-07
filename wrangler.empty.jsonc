@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "empty-worker",
+  "compatibility_date": "2026-04-25",
+  "main": "src/empty-worker.js",
+  "workers_dev": true,
+  "preview_urls": true,
+  "artifacts": [
+    {
+      "binding": "ARTIFACTS",
+      "namespace": "default",
+      "remote": true
+    }
+  ]
+}

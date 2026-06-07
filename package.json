@@ -1,0 +1,17 @@
+{
+  "name": "artifact-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro:empty": "node scripts/repro-empty-remote-binding.mjs",
+    "dev:remote-ws": "wrangler dev --remote --config wrangler.ws.jsonc --port 51441 --ip 127.0.0.1 --log-level debug",
+    "curl:ws": "curl --http1.1 -i -N -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' http://127.0.0.1:51441/",
+    "curl:http": "curl -i http://127.0.0.1:51441/",
+    "dev:artifacts": "wrangler dev --config wrangler.artifacts.jsonc",
+    "create:artifacts": "curl -i -X POST http://127.0.0.1:8787/repos -H 'Content-Type: application/json' --data '{\"name\":\"starter-repro\"}'"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "wrangler": "^4.98.0"
+  }
+}

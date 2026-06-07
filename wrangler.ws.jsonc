@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "artifact-ws-preview-repro",
+  "compatibility_date": "2026-04-25",
+  "main": "src/ws-worker.js",
+  "workers_dev": true,
+  "preview_urls": true
+}
